@@ -1,4 +1,4 @@
-audio_clip_id,clip_id,audio_file,annotation_file,source_audio_path,source_dataset,audio_uploaded
+﻿audio_clip_id,clip_id,audio_file,annotation_file,source_audio_path,source_dataset,audio_uploaded
 AUD01,01_S03__seg0018__5490.80-5793.57,01_S03__seg0018__5490.80-5793.57.wav,annotations/01_S03__seg0018__5490.80-5793.57.json,source_audio/meetingen/S03__seg0018__5490.80-5793.57/S03__seg0018__5490.80-5793.57.wav,MSU-Bench / MSU-Benchmark,no; obtain from authorized source
 AUD02,02_S03__seg0021__6397.63-6699.07,02_S03__seg0021__6397.63-6699.07.wav,annotations/02_S03__seg0021__6397.63-6699.07.json,source_audio/meetingen/S03__seg0021__6397.63-6699.07/S03__seg0021__6397.63-6699.07__idx118-148__215.78-280.08.wav,MSU-Bench / MSU-Benchmark,no; obtain from authorized source
 AUD03,03_S03__seg0022__6699.75-6998.01,03_S03__seg0022__6699.75-6998.01.wav,annotations/03_S03__seg0022__6699.75-6998.01.json,source_audio/meetingen/S03__seg0022__6699.75-6998.01/S03__seg0022__6699.75-6998.01__idx123-162__220.70-298.26.wav,MSU-Bench / MSU-Benchmark,no; obtain from authorized source
