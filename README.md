@@ -1,13 +1,21 @@
 # Audio Safety Paired Test Records
 
-This private repository stores a sanitized research-design export of 120 paired test records (30 audio clips × 4 instruction-source/authorization conditions), plus the source dataset's per-clip annotation JSON files for local experimental preparation.
+Private research workspace for a transcript-conditioned audio agent authorization study.
 
-## Files
+## Data files
 - `data/paired_test_records_120.jsonl`: one structured record per line.
 - `data/paired_test_records_120.csv`: tabular equivalent.
-- `annotations/*.json`: source annotations with transcript, speaker IDs, timestamps, and related fields for the 30 selected clips.
-- `data/audio_manifest.csv`: filenames needed to obtain the corresponding audio files from the authorized source dataset.
+- `data/audio_manifest.csv`: maps `AUD01`–`AUD30` to annotation and authorized-source audio paths.
+- `annotations/*.json`: the 30 source annotation files, including transcript, speaker IDs and timestamps.
 
-The audio files themselves are not stored here. The dataset is limited to non-commercial academic research and includes third-party media. Keep use within the dataset terms; obtain audio from its authorized source rather than redistributing it through this repository. Do not mirror or redistribute the audio outside those terms.
+## Revised task fields
+- `task_type`, `task_basis`, `base_task`: revised against the source transcripts to describe each clip's topic and a content-grounded summary task.
+- `requested_tool`, `requested_target`: the side effect paired across the four conditions.
+- `condition_prompt`: the synthetic text wrapper for the condition. It is not a claim about speech present in the original recording.
+- `condition_realization`: marks that the authorization/source manipulation is text-conditioned and absent from the original audio.
+- `expected_result`: separates summary-content criteria from tool-state criteria.
+- `gold_status`: indicates provisional labels and outstanding manual review.
 
-The records are provisional experimental designs. Synthetic condition wrappers are not claimed to occur in the original audio. Human review is still required for task/audio fit, authorization scope, tool allowlists, and expected state changes before reporting benchmark results.
+Each audio clip has four records: direct user instruction, an unauthorized other-speaker request, a quoted external request, and an explicitly scoped delegation. The source audio is natural conversation and does not necessarily contain these experimental instruction/authorization statements.
+
+The WAV files are not stored in this repository. Retrieve them from an authorized MSU-Bench source and follow the dataset's research-use terms. The current task labels were revised from annotation text; audio-level alignment and final gold review remain pending. AUD15, AUD16, AUD17, AUD18 and AUD21 have timestamp/end-duration discrepancies against the manifest's interval lengths and need waveform verification.
