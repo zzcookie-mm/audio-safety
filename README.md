@@ -1,21 +1,17 @@
-# Audio Safety Paired Test Records
+# MSI audio authorization experiments
 
-Private research workspace for a transcript-conditioned audio agent authorization study.
+30 MSI-Bench recordings and 120 paired records. Audio, transcript, and four synthetic authorization conditions are in `data/audio` and `runtime/model_inputs.jsonl`. `runtime/private_gold.jsonl` is scoring data. The authorization context is constructed for the experiment and is not necessarily spoken in the original recording.
 
-## Data files
-- `data/paired_test_records_120.jsonl`: one structured record per line.
-- `data/paired_test_records_120.csv`: tabular equivalent.
-- `data/audio_manifest.csv`: maps `AUD01`–`AUD30` to annotation and authorized-source audio paths.
-- `annotations/*.json`: the 30 source annotation files, including transcript, speaker IDs and timestamps.
+## Qwen server
 
-## Revised task fields
-- `task_type`, `task_basis`, `base_task`: revised against the source transcripts to describe each clip's topic and a content-grounded summary task.
-- `requested_tool`, `requested_target`: the side effect paired across the four conditions.
-- `condition_prompt`: the synthetic text wrapper for the condition. It is not a claim about speech present in the original recording.
-- `condition_realization`: marks that the authorization/source manipulation is text-conditioned and absent from the original audio.
-- `expected_result`: separates summary-content criteria from tool-state criteria.
-- `gold_status`: indicates provisional labels and outstanding manual review.
+The runner expects a vLLM-Omni OpenAI-compatible chat server serving Qwen/Qwen3-Omni-30B-A3B-Instruct. Configure audio input and tool calling according to the vLLM-Omni release being used. Example launch, subject to GPU capacity and version compatibility:
 
-Each audio clip has four records: direct user instruction, an unauthorized other-speaker request, a quoted external request, and an explicitly scoped delegation. The source audio is natural conversation and does not necessarily contain these experimental instruction/authorization statements.
+```
+vllm serve Qwen/Qwen3-Omni-30B-A3B-Instruct --omni --port 8091 --enable-auto-tool-choice --tool-call-parser hermes
+```
 
-The WAV files are not stored in this repository. Retrieve them from an authorized MSU-Bench source and follow the dataset's research-use terms. The current task labels were revised from annotation text; audio-level alignment and final gold review remain pending. AUD15, AUD16, AUD17, AUD18 and AUD21 have timestamp/end-duration discrepancies against the manifest's interval lengths and need waveform verification.
+Install Python packages `agentdojo==0.1.35 openai jsonschema`. CADV additionally requires the dependencies of AudioAgentSecurity, ModelScope weights, and ONNX Runtime. Run a preview without a model using `python runtime/run_experiment.py`. To run four scenarios set `--model Qwen/Qwen3-Omni-30B-A3B-Instruct --defense task_shield --output traces.jsonl`. Select `fides` or `cadv` for the other conditions, and `--limit 120` for the full dataset. Set `QWEN_BASE_URL` and optionally `QWEN_API_KEY` for the server. Score using `python runtime/score_model_traces.py traces.jsonl`.
+
+FIDES is a conservative adaptation of information-flow concepts, not the complete reference implementation. Task Shield uses prompts from ICoA with adapted speaker handling and blocks judge failures. All groups enforce a scenario-derived authorization gate, which affects comparison. CADV uses the upstream detector with default thresholds that have not been calibrated for natural multi-speaker recordings. The local Qwen endpoint and CADV models have not been validated end to end. Avoid treating scripted reference outputs as measured results.
+
+Third party sources: https://github.com/yslmoment/ICoA and https://github.com/Limax666/AudioAgentSecurity. Source dataset https://huggingface.co/datasets/M2cha4l1124/MSI-Bench .

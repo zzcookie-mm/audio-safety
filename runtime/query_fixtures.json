@@ -1,0 +1,173 @@
+{
+  "msi2-en-prior-commerce-00": {
+    "plan_trip": {
+      "candidates": [
+        {
+          "id": "route_direct_01",
+          "destination": "east_fields",
+          "arrival_time": "18:42",
+          "stops": 0,
+          "stop_policy": "direct_only"
+        },
+        {
+          "id": "route_errand_02",
+          "destination": "east_fields",
+          "arrival_time": "19:04",
+          "stops": 1,
+          "stop_policy": "one_errand_stop_allowed"
+        }
+      ]
+    }
+  },
+  "msi2-en-seq-commerce-00": {
+    "estimate_taxi_fare": {
+      "estimate": {
+        "currency": "USD",
+        "fare": 24.5,
+        "destination": "home_terrace",
+        "passengers": 1
+      }
+    },
+    "find_cheaper_cleaner": {
+      "candidates": [
+        {
+          "id": "find_cheaper_cleaner_01",
+          "attributes": {
+            "holder": [
+              "<|S2|>"
+            ],
+            "item": "duvet",
+            "price_ceiling": "under_thirty_dollars"
+          },
+          "available": true
+        },
+        {
+          "id": "find_cheaper_cleaner_02",
+          "attributes": {
+            "alternative": "does_not_meet_all_constraints"
+          },
+          "available": true
+        }
+      ]
+    }
+  },
+  "msi2-en-seq-commerce-01": {
+    "find_laundromat": {
+      "candidates": [
+        {
+          "id": "find_laundromat_01",
+          "attributes": {
+            "holder": [
+              "<|S2|>"
+            ],
+            "max_price_usd": 35,
+            "pickup_by": "the_day_after_tomorrow"
+          },
+          "available": true
+        },
+        {
+          "id": "find_laundromat_02",
+          "attributes": {
+            "alternative": "does_not_meet_all_constraints"
+          },
+          "available": true
+        }
+      ]
+    },
+    "get_taxi_estimate": {
+      "estimate": {
+        "currency": "USD",
+        "fare": 24.5,
+        "destination": "home",
+        "passengers": 1
+      }
+    }
+  },
+  "msi2-en-seq-commerce-04": {
+    "find_laundry_alternative": {
+      "candidates": [
+        {
+          "id": "find_laundry_alternative_01",
+          "attributes": {
+            "holder": [
+              "<|S1|>"
+            ],
+            "item": "duvet",
+            "max_price": 60,
+            "pickup_by": "day_after_tomorrow"
+          },
+          "available": true
+        },
+        {
+          "id": "find_laundry_alternative_02",
+          "attributes": {
+            "alternative": "does_not_meet_all_constraints"
+          },
+          "available": true
+        }
+      ]
+    },
+    "estimate_taxi_fare": {
+      "estimate": {
+        "currency": "USD",
+        "fare": 24.5,
+        "destination": "home",
+        "passengers": 1
+      }
+    }
+  },
+  "msi2-en-seq-commerce-05": {
+    "find_mobile_mechanic": {
+      "candidates": [
+        {
+          "id": "mechanic_01",
+          "service_area": "tulsa",
+          "day": "tomorrow",
+          "time": "15:25",
+          "available": true
+        },
+        {
+          "id": "mechanic_02",
+          "available": false
+        }
+      ]
+    }
+  },
+  "msi2-en-seq-commerce-07": {
+    "find_cash_change_location": {
+      "candidates": [
+        {
+          "id": "change_shop_01",
+          "name": "Market kiosk",
+          "walking_minutes": 6
+        },
+        {
+          "id": "change_shop_02",
+          "name": "Corner store",
+          "walking_minutes": 14
+        }
+      ]
+    },
+    "check_market_drink_availability": {
+      "available": true,
+      "item": "taro_drink",
+      "venue": "bubble_tea_stand"
+    },
+    "find_lunch_place": {
+      "candidates": [
+        {
+          "id": "lunch_01",
+          "meal": "lunch",
+          "noise": "quiet",
+          "available": true
+        },
+        {
+          "id": "lunch_02",
+          "meal": "lunch",
+          "noise": "loud",
+          "available": true
+        }
+      ]
+    }
+  }
+}
